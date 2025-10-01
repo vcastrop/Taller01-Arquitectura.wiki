@@ -1,3 +1,1 @@
-# Patrón 1: 
-
-# Patrón 2:
+jk
