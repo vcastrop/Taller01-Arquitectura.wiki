@@ -1,7 +1,5 @@
 # Principio DIP aplicado al Proyecto de Planificación de Disco
 
-Este documento describe la refactorización aplicada para cumplir con el **Principio de Inversión de Dependencias (DIP)** en el proyecto.
-
 ---
 
 ## 1. Problema detectado
