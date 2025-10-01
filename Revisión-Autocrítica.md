@@ -70,7 +70,7 @@ Rendimiento
 
 **Aspectos por mejorar**
 
--  **Trabajo pesado en request/response\**
+-  **Trabajo pesado en request/response**
     Generar gráficos con Matplotlib en cada POST puede ser costoso.
 
     -   `disk/views.py` crea y guarda gráficos en memoria (líneas ~47--69).\
