@@ -10,7 +10,6 @@ La vista `disk/views.py` tenía los siguientes problemas:
 
 - **Acoplamiento fuerte**: importaba directamente implementaciones concretas (`fcfs2`, `sstf`, `scan`).
 - **Cascada de condicionales `if/elif`**: para cada nuevo algoritmo se debía modificar la vista.
-- **Difícil de probar**: no era posible inyectar algoritmos falsos para tests unitarios.
 - **Responsabilidades mezcladas**: la vista elegía el algoritmo y además se encargaba de graficar.
 
 👉 Esto violaba el DIP porque el módulo de alto nivel (`disk/views`) dependía de módulos de bajo nivel concretos.
@@ -42,7 +41,5 @@ Se aplicó DIP creando **abstracciones** y haciendo que tanto la vista como los 
 Bajo acoplamiento: la vista depende de una interfaz, no de algoritmos concretos.
 
 Extensibilidad: agregar un nuevo algoritmo es crear otra estrategia y registrarla.
-
-Testeabilidad: se pueden inyectar algoritmos falsos en pruebas.
 
 Responsabilidades claras: vista = orquestación, estrategias = lógica, plotter (opcional) = graficación.
