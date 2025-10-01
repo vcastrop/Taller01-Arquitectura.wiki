@@ -49,7 +49,7 @@ Compatibilidad
     No hay `requirements.txt` / `pyproject.toml`. 
 
 -  **Static files en producción**\
-    Falta `STATIC_ROOT` y solo se define `STATIC_URL` y un `STATICFILES_DIRS` apuntando a `menu/static` (línea ~55 y ~142).\
+    Falta `STATIC_ROOT` y solo se define STATIC_URL y un `STATICFILES_DIRS` apuntando a `menu/static` (línea ~55 y ~142).\
 
 -  **Base de datos en repo**\
     `db.sqlite3` está versionado en la raíz del proyecto.\
@@ -65,8 +65,8 @@ Rendimiento
 
 **Aspectos cumplidos**
 
--   Algoritmos de planificación y reemplazo implementados de forma directa y clara (FCFS, RR, LRU, FIFO, SSTF, SCAN).\
-    `algoritmos/*.py`
+-   Algoritmos de planificación y reemplazo implementados de forma directa y clara (FCFS, RR, LRU, FIFO, SSTF, SCAN).
+    algoritmos/*.py
 
 **Aspectos por mejorar**
 
@@ -79,12 +79,7 @@ Rendimiento
 
     -   algoritmos/sstf.py está la búsqueda del más cercano con min sobre lista completa en cada iteración.
 
-    -   algoritmos/scan.py: ordena y concatena, pero puede optimizarse si se reusan ordenamientos.
-
--  **Estados globales en IO**
-
-    -   io_sim/views.py usa **estado global** (cola_global, cola_backup líneas ~5 y 10) que crecerá entre peticiones y rompe concurrencia en producción (multi-worker).\
-        **Mejora**: mover a **sesión de usuario** (request.session), cache por usuario, o a DB temporal.
+    -   algoritmos/scan.py ordena y concatena pero puede optimizarse si se reusan ordenamientos.
 
 * * * * *
 
