@@ -95,20 +95,21 @@ Seguridad
 
 -  **Clave secreta expuesta y DEBUG activado**
 
-    -   `ProyectoPaginaSOJYV/settings.py`
+    -   ProyectoPaginaSOJYV/settings.py
 
-        -   `SECRET_KEY` hardcodeada (línea ~23).
+        -   SECRET_KEY || en la línea 23.
 
-        -   `DEBUG = True` (línea ~26).
+        -   DEBUG = True || en la línea 26.
 
-        -   `ALLOWED_HOSTS = []` (línea ~28).\
-            **Riesgo**: exposición de errores detallados, uso de clave comprometida y hosts no restringidos.
+        -   ALLOWED_HOSTS = [] || en la línea 28.
+            
+        -   Riesgo por la exposición de errores detallados, el uso de clave comprometida y hosts no restringidos.
 
 -  **CSRF deshabilitado en vistas críticas**
 
     -   io_sim/views.py decorado con @csrf_exempt en la línea 8.
 
-    -   disk/views.py decorado con @csrf_exempt en la línea 10).
+    -   disk/views.py decorado con @csrf_exempt en la línea 10.
 
     -   Riesgo en las peticiones POST desde sitios externos pueden ejecutarse sin token CSRF.
 
