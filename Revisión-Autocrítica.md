@@ -85,3 +85,38 @@ Rendimiento
 
     -   `io_sim/views.py` usa **estado global** (`cola_global`, `cola_backup` líneas ~5 y 10) que crecerá entre peticiones y rompe concurrencia en producción (multi-worker).\
         **Mejora**: mover a **sesión de usuario** (`request.session`), cache por usuario, o a DB temporal.
+
+* * * * *
+
+Seguridad
+=========
+
+**Aspectos por mejorar**
+
+-  **Clave secreta expuesta y DEBUG activado**
+
+    -   `ProyectoPaginaSOJYV/settings.py`
+
+        -   `SECRET_KEY` hardcodeada (línea ~23).
+
+        -   `DEBUG = True` (línea ~26).
+
+        -   `ALLOWED_HOSTS = []` (línea ~28).\
+            **Riesgo**: exposición de errores detallados, uso de clave comprometida y hosts no restringidos.
+
+-  **CSRF deshabilitado en vistas críticas**
+
+    -   `io_sim/views.py` decorado con `@csrf_exempt` (línea ~8).
+
+    -   `disk/views.py` decorado con `@csrf_exempt` (línea ~10).\
+        **Riesgo**: peticiones POST desde sitios externos pueden ejecutarse sin token CSRF.
+
+-  **DB versionada**
+
+    -   `db.sqlite3` en el repo.\
+        **Riesgo**: fuga de datos y metadatos (usuarios admin, etc.) si se sube a remoto.
+
+-  **Validación de entrada insuficiente**
+
+    -   Casting directo de parámetros (ver secciones de Usabilidad).\
+        **Riesgo**: errores de ejecución; aunque Django template autoescapa, los valores numéricos pueden provocar fallos y revelar trazas si `DEBUG=True`.
