@@ -113,10 +113,5 @@ Seguridad
 
 -  **DB versionada**
 
-    -   `db.sqlite3` en el repo.\
+    -   db.sqlite3 esta expuesta en el repositorio.
         **Riesgo**: fuga de datos y metadatos (usuarios admin, etc.) si se sube a remoto.
-
--  **Validación de entrada insuficiente**
-
-    -   Casting directo de parámetros (ver secciones de Usabilidad).\
-        **Riesgo**: errores de ejecución; aunque Django template autoescapa, los valores numéricos pueden provocar fallos y revelar trazas si `DEBUG=True`.
