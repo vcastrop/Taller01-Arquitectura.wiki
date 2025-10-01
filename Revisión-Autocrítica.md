@@ -32,3 +32,28 @@ Usabilidad
     `paginacion` está incluida dos veces en las URLs del proyecto.
 
     -   `ProyectoPaginaSOJYV/urls.py` líneas ~24 y ~28.\
+
+* * * * *
+
+Compatibilidad
+==============
+
+**Aspectos cumplidos**
+
+-   Estructura Django estándar con apps separadas y `INSTALLED_APPS` correctos.\
+    `ProyectoPaginaSOJYV/settings.py` (líneas ~33--49).
+
+**Aspectos por mejorar**
+
+-  **Dependencias y versiones**\
+    No hay `requirements.txt` / `pyproject.toml`. 
+
+-  **Static files en producción**\
+    Falta `STATIC_ROOT` y solo se define `STATIC_URL` y un `STATICFILES_DIRS` apuntando a `menu/static` (línea ~55 y ~142).\
+
+-  **Base de datos en repo**\
+    `db.sqlite3` está versionado en la raíz del proyecto.\
+
+-  **CDN de Tailwind**\
+    El uso del CDN requiere acceso a internet; en entornos cerrados puede fallar.\
+    Visto en `disk/templates/disk/disk.html`, `io_sim/templates/io_sim/io_sim.html`, `sync/templates/...`.\
