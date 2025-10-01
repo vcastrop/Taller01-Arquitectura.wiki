@@ -57,3 +57,31 @@ Compatibilidad
 -  **CDN de Tailwind**\
     El uso del CDN requiere acceso a internet; en entornos cerrados puede fallar.\
     Visto en `disk/templates/disk/disk.html`, `io_sim/templates/io_sim/io_sim.html`, `sync/templates/...`.\
+
+* * * * *
+
+Rendimiento
+===========
+
+**Aspectos cumplidos**
+
+-   Algoritmos de planificación y reemplazo implementados de forma directa y clara (FCFS, RR, LRU, FIFO, SSTF, SCAN).\
+    `algoritmos/*.py`
+
+**Aspectos por mejorar**
+
+-  Trabajo pesado en request/response\
+    Generar gráficos con Matplotlib en cada POST puede ser costoso.
+
+    -   `disk/views.py` crea y guarda gráficos en memoria (líneas ~47--69).\
+
+-  Algoritmos con coste O(n²) potencial
+
+    -   `algoritmos/sstf.py`: búsqueda del más cercano con `min` sobre lista completa en cada iteración.
+
+    -   `algoritmos/scan.py`: ordena y concatena (bien), pero puede optimizarse si se reusa ordenamientos.\
+
+-  Estados globales en IO
+
+    -   `io_sim/views.py` usa **estado global** (`cola_global`, `cola_backup` líneas ~5 y 10) que crecerá entre peticiones y rompe concurrencia en producción (multi-worker).\
+        **Mejora**: mover a **sesión de usuario** (`request.session`), cache por usuario, o a DB temporal.
