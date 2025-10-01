@@ -111,6 +111,6 @@ Seguridad
     -   `disk/views.py` decorado con `@csrf_exempt` (línea ~10).\
         **Riesgo**: peticiones POST desde sitios externos pueden ejecutarse sin token CSRF.
 
--   db.sqlite3 esta expuesta en el repositorio.\
+-   **db.sqlite3 esta expuesta en el repositorio.**
 
-        Riesgo en la fuga de datos y metadatos (usuarios admin, etc.) si se sube a remoto.
+    -   Riesgo en la fuga de datos y metadatos (usuarios admin, etc.) si se sube a remoto.
