@@ -23,15 +23,12 @@ Usabilidad
     -   `disk/views.py`: `current`, `previous` y lista `requests` se leen y convierten sin `try/except` (líneas ~12--40).
 
 -   **Accesibilidad (a11y)**\
-    Faltan `label` asociados a inputs, `aria-*`, y estados de error en formularios.
+    Faltan `label` asociados a inputs y estados de error en formularios.
 
 -   **Consistencia de idioma y formato**\
     En el proyecto se mezclan textos de distintos idiomas (p.ej. "OS SIMULATOR" vs. vistas en español).\
-    **Mejora**: unificar idioma y activar i18n (plantillas con `{% trans %}` y archivos `.po`).\
-    Ajustes: `settings.py` `LANGUAGE_CODE` está en `'en-us'` (línea ~130) aunque la app está mayormente en español.
 
 -   **Navegación duplicada**\
     `paginacion` está incluida dos veces en las URLs del proyecto.
 
     -   `ProyectoPaginaSOJYV/urls.py` líneas ~24 y ~28.\
-        **Mejora**: eliminar duplicado para evitar mantenimiento y confusión.
