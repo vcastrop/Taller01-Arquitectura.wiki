@@ -113,5 +113,5 @@ Seguridad
 
 -  **DB versionada**
 
-    -   db.sqlite3 esta expuesta en el repositorio.
+    -   db.sqlite3 esta expuesta en el repositorio.\
         **Riesgo**: fuga de datos y metadatos (usuarios admin, etc.) si se sube a remoto.
