@@ -58,5 +58,40 @@ urlpatterns = [
     path('fbv/', index, name='index_fbv'),            # FBV original (respaldo)
 ]
 ```
+### Antes vs. Después (mini ejemplo)
+#### Antes (FBV, fragmento)
+def index(request):
+    if request.method == 'POST':
+        # parseo manual, if/else por algoritmo, armado de contexto
+        ...
 
-# Patrón B (Capa Aplicación/Negocio): Strategy (con Service ligero)
+#### Después (CBV con Mixin, fragmento)
+
+```python
+from django.views.generic import TemplateView
+from common.mixins import PostParamsMixin
+from algoritmos.factory import get_cpu_scheduler
+
+class ProcessesView(PostParamsMixin, TemplateView):
+    template_name = 'processes/processes.html'
+
+    def post(self, request, *args, **kwargs):
+        count = self.get_int(request, 'count', 0)
+        # armar data...
+        scheduler = get_cpu_scheduler(request.POST.get('algorithm', 'FCFS'))
+        proc = scheduler(data) if tq is None else scheduler(data, tq)
+        # construir contexto...
+        return self.render_to_response(context)
+```
+
+### Beneficios
+
+* Control de flujo claro (get()/post()) y menos código repetido.
+
+* Reutilización con PostParamsMixin.
+
+* Extensibilidad: nuevas reglas o mensajes en un solo lugar.
+
+* Compatibilidad: no cambian plantillas ni parámetros; FBV sigue disponible.
+
+
