@@ -106,10 +106,11 @@ Seguridad
 
 -  **CSRF deshabilitado en vistas críticas**
 
-    -   io_sim/views.py decorado con @csrf_exempt (línea ~8).
+    -   io_sim/views.py decorado con @csrf_exempt en la línea 8.
 
-    -   disk/views.py decorado con @csrf_exempt (línea ~10).\
-        **Riesgo**: peticiones POST desde sitios externos pueden ejecutarse sin token CSRF.
+    -   disk/views.py decorado con @csrf_exempt en la línea 10).
+
+    -   Riesgo en las peticiones POST desde sitios externos pueden ejecutarse sin token CSRF.
 
 -   **db.sqlite3 esta expuesta en el repositorio.**
 
