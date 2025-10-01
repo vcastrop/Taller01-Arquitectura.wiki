@@ -36,4 +36,24 @@ Migrar la FBV a una **Class-Based View** que reutilice un **Mixin** para parseo 
           except (TypeError, ValueError):
               return default
 
+### Actualización: processes/views.py
+
+* Se mantiene la FBV index (respaldo).
+
+* Se agregó ProcessesView(PostParamsMixin, TemplateView) con el mismo contexto: results, gantt, avg_wt, avg_tat.
+
+* La CBV usa get_cpu_scheduler(...) (Factory) para seleccionar FCFS o RR.
+
+### Rutas: processes/urls.py
+
+`from django.urls import path`
+`from .views import index, ProcessesView`
+
+`app_name = "processes"`
+
+`urlpatterns = [`
+    `path('', ProcessesView.as_view(), name='index'),  # CBV (patrón Django 1)`
+    `path('fbv/', index, name='index_fbv'),            # FBV original (respaldo)`
+`]`
+
 # Patrón B (Capa Aplicación/Negocio): Strategy (con Service ligero)
