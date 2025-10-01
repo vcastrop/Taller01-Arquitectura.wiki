@@ -1,55 +1,39 @@
 # Patrón A — CBV + Mixin (aplicado en processes/)
 
-**Objetivo**
 
-Reemplazar gradualmente la FBV por una Class-Based View que reutilice un Mixin para parseo simple de POST, sin cambiar la plantilla ni la lógica del algoritmo.
+## 1) Proceso de decisión
 
-Cambios realizados
+**Necesidad detectada**
+- Las FBV originales repetían parseo de entradas y el flujo GET/POST.
+- La validación de datos era manual (conversión de `str` → `int`, listas, etc.) y propensa a errores.
 
-**Nuevo:** common/mixins.py
+**Criterios**
+- **Bajo impacto:** no romper plantillas ni la funcionalidad actual.
+- **Reutilización:** centralizar parseo/validación y reducir duplicación.
+- **Claridad y testabilidad:** separar responsabilidades (vista vs. validación).
 
-PostParamsMixin.get_int(request, name, default=None) para leer enteros de POST sin romper.
+**Elecciones**
+- En **controlador/presentación** → **CBV + Mixin** para `processes/`.
+- En **validación/presentación** → **Forms + FormView** para `paginacion/`.
 
-**Actualización:** processes/views.py
+---
 
-Se mantiene la FBV index (respaldo).
+## 2) Patrón A — **CBV + Mixin** (en `processes/`)
 
-Se agregó ProcessesView(PostParamsMixin, TemplateView) con los mismos nombres de contexto: results, gantt, avg_wt, avg_tat.
+### Objetivo
+Migrar la FBV a una **Class-Based View** que reutilice un **Mixin** para parseo simple de POST, **sin cambiar la plantilla ni la lógica** (la Factory sigue igual). La FBV se mantiene como respaldo.
 
-La CBV usa el Factory existente (get_cpu_scheduler) para elegir FCFS/RR.
-
-**Rutas:** processes/urls.py
-
-/processes/ → CBV (ProcessesView.as_view()).
-
-/processes/fbv/ → FBV original (plan B).
-
-Antes vs. Después (mini ejemplo)
-# Antes (FBV, fragmento)
-def index(request):
-    if request.method == 'POST':
-        # parseo manual, if para RR/FCFS, etc.
-        ...
-
-# Después (CBV)
-class ProcessesView(PostParamsMixin, TemplateView):
-    template_name = 'processes/processes.html'
-    def post(self, request, *args, **kwargs):
-        count = self.get_int(request, 'count', 0)
-        # armar data...
-        scheduler = get_cpu_scheduler(request.POST.get('algorithm', 'FCFS'))
-        proc = scheduler(data) or scheduler(data, quantum)
-        # construir contexto...
-        return self.render_to_response(context)
-
-**Beneficios**
-
-Control de flujo claro (get()/post()), menos código repetido.
-
-Reutilización con PostParamsMixin.
-
-Extensibilidad: si agregamos validadores o mensajes, se hace en un solo lugar.
-
-Compatibilidad: no cambian plantillas ni parámetros; la FBV sigue disponible
+### Cambios realizados
+- **Nuevo:** `common/mixins.py`
+  ```python
+  # common/mixins.py
+  class PostParamsMixin:
+      """Helper pequeño para leer enteros desde POST sin romper."""
+      def get_int(self, request, name: str, default=None):
+          val = request.POST.get(name, "")
+          try:
+              return int(val)
+          except (TypeError, ValueError):
+              return default
 
 # Patrón B (Capa Aplicación/Negocio): Strategy (con Service ligero)
