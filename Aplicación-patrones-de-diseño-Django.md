@@ -1,6 +1,3 @@
-# Patrón A — CBV + Mixin (aplicado en processes/)
-
-
 ## 1) Proceso de decisión
 
 **Necesidad detectada**
