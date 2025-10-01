@@ -60,10 +60,12 @@ urlpatterns = [
 ```
 ### Antes vs. Después (mini ejemplo)
 #### Antes (FBV, fragmento)
+```python
 def index(request):
     if request.method == 'POST':
         # parseo manual, if/else por algoritmo, armado de contexto
         ...
+```
 
 #### Después (CBV con Mixin, fragmento)
 
