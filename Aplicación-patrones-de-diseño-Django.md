@@ -46,14 +46,17 @@ Migrar la FBV a una **Class-Based View** que reutilice un **Mixin** para parseo 
 
 ### Rutas: processes/urls.py
 
-`from django.urls import path`
-`from .views import index, ProcessesView`
+```python
 
-`app_name = "processes"`
+from django.urls import path
+from .views import index, ProcessesView
 
-`urlpatterns = [`
-    `path('', ProcessesView.as_view(), name='index'),  # CBV (patrón Django 1)`
-    `path('fbv/', index, name='index_fbv'),            # FBV original (respaldo)`
-`]`
+app_name = "processes"
+
+urlpatterns = [
+    path('', ProcessesView.as_view(), name='index'),  # CBV (patrón Django 1)
+    path('fbv/', index, name='index_fbv'),            # FBV original (respaldo)
+]
+```
 
 # Patrón B (Capa Aplicación/Negocio): Strategy (con Service ligero)
