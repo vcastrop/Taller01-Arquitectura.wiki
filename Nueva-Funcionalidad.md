@@ -25,7 +25,7 @@
 - `paginacion/templates/paginacion/compare.html` → UI (form + tabla + gráfico)
 
 **URL**
-# paginacion/urls.py
+paginacion/urls.py
 `path('compare/', CompareView.as_view(), name='compare')`
 Cómo usar (test rápido)
 Ir a /paginacion/compare/
