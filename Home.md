@@ -1,6 +1,6 @@
 # Taller 01 Arquitectura de Software
 
-[Actividad 1: Repositorio]()
+[Actividad 1: Repositorio](https://github.com/vcastrop/Taller01-Arquitectura)
 
 [Actividad 2: Revisión Autocrítica](Revisión-Autocrítica)
 
@@ -10,4 +10,4 @@
 
 [Actividad 5: Aplicación de patrón de Diseño Django):](Aplicación-de-Patrón-de-Diseño-Django)
 
-[Bono](url)
+[Bono](Nueva-Funcionalidad)
