@@ -1,13 +1,13 @@
 # Taller 01 Arquitectura de Software
 
-[Actividad 1: Repositorio](Aplicación-de-Patrón-de-Diseño-Python)
+[Actividad 1: Repositorio]()
 
-[Actividad 2: Revisión Autocrítica](url)
+[Actividad 2: Revisión Autocrítica](Revisión-Autocrítica)
 
-[Actividad 3: Inversión de Dependencias](url)
+[Actividad 3: Inversión de Dependencias](Inversión-de-Dependencias)
 
-[Actividad 4: Aplicación de patrón de diseño Python)](url)
+[Actividad 4: Aplicación de patrón de diseño Python)](Aplicación-de-Patrón-de-Diseño-Python)
 
-[Actividad 5: Aplicación de patrón de Diseño Django):](url)
+[Actividad 5: Aplicación de patrón de Diseño Django):](Aplicación-de-Patrón-de-Diseño-Django)
 
 [Bono](url)
